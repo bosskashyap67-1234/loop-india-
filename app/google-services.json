@@ -1,0 +1,158 @@
+{
+  "project_info": {
+    "project_number": "119768999854",
+    "project_id": "gen-lang-client-0866749768",
+    "storage_bucket": "gen-lang-client-0866749768.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119768999854:android:5b2d6dd3cb38a654194a3f",
+        "android_client_info": {
+          "package_name": "com.aistudio.bastarride.kjhxmp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119768999854-25d8s2r196rrajpgda9gp2l39dfa5ocr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.bastarride.kjhxmp",
+            "certificate_hash": "d599586cd12d675b6473a30e7a52f35108f58cff"
+          }
+        },
+        {
+          "client_id": "119768999854-0rj92qsjmmtc3mpnu9sio6nd8pg1h0tu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyQamm7gJEgulg1W7Q7INbkPU37yl_QrA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119768999854-0rj92qsjmmtc3mpnu9sio6nd8pg1h0tu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119768999854:android:314bfd1d1f516b4b194a3f",
+        "android_client_info": {
+          "package_name": "com.aistudio.bastarride.kxbmvw"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119768999854-rdttc832qbrc8aib7bbp012ilvpgf8is.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.bastarride.kxbmvw",
+            "certificate_hash": "044ee2b3bdb504d9478279385c39f076c8f5ac8e"
+          }
+        },
+        {
+          "client_id": "119768999854-0rj92qsjmmtc3mpnu9sio6nd8pg1h0tu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyQamm7gJEgulg1W7Q7INbkPU37yl_QrA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119768999854-0rj92qsjmmtc3mpnu9sio6nd8pg1h0tu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119768999854:android:3a8effb41a276293194a3f",
+        "android_client_info": {
+          "package_name": "com.aistudio.loopindia.vrlqzn"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119768999854-1ofvbdkp1gvtv10j38tkbu7jblti5van.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.loopindia.vrlqzn",
+            "certificate_hash": "f341b44be2cae90cef434781d2889e6eb3e2f547"
+          }
+        },
+        {
+          "client_id": "119768999854-0rj92qsjmmtc3mpnu9sio6nd8pg1h0tu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyQamm7gJEgulg1W7Q7INbkPU37yl_QrA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119768999854-0rj92qsjmmtc3mpnu9sio6nd8pg1h0tu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119768999854:android:9617d99daa6cd11b194a3f",
+        "android_client_info": {
+          "package_name": "com.bastarride.customer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119768999854-nda0tosg45h8i54q2k16h0kh9n8b5siu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bastarride.customer",
+            "certificate_hash": "044ee2b3bdb504d9478279385c39f076c8f5ac8e"
+          }
+        },
+        {
+          "client_id": "119768999854-0rj92qsjmmtc3mpnu9sio6nd8pg1h0tu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyQamm7gJEgulg1W7Q7INbkPU37yl_QrA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119768999854-0rj92qsjmmtc3mpnu9sio6nd8pg1h0tu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
