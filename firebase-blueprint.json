@@ -1,0 +1,655 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public/owner user and creator summary profile (PII excluded).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "accountRole": { "type": "string", "enum": ["viewer", "creator"] },
+        "profileVisibility": { "type": "string", "enum": ["public", "private"] },
+        "premiumActive": { "type": "boolean" },
+        "monetizedCreator": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "totalViews": { "type": "integer" },
+        "totalLikes": { "type": "integer" },
+        "interests": { "type": "array" },
+        "referralCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "username",
+        "displayName",
+        "accountRole",
+        "profileVisibility",
+        "premiumActive",
+        "monetizedCreator",
+        "followersCount",
+        "followingCount",
+        "totalViews",
+        "totalLikes",
+        "referralCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only PII and notification preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "notifLikes": { "type": "boolean" },
+        "notifComments": { "type": "boolean" },
+        "notifFollowers": { "type": "boolean" },
+        "notifRewards": { "type": "boolean" },
+        "notifMonetization": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "notifLikes",
+        "notifComments",
+        "notifFollowers",
+        "notifRewards",
+        "notifMonetization",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShortVideo": {
+      "title": "ShortVideo",
+      "description": "10 to 60 second short-video post metadata and engagement counters.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorUsername": { "type": "string" },
+        "creatorDisplayName": { "type": "string" },
+        "creatorAvatarUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "category": { "type": "string" },
+        "soundName": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "qualityLabel": { "type": "string", "enum": ["1080p", "720p", "480p", "360p"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "savesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "sponsored": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "creatorId",
+        "creatorUsername",
+        "creatorDisplayName",
+        "caption",
+        "hashtags",
+        "category",
+        "soundName",
+        "videoUrl",
+        "durationSec",
+        "qualityLabel",
+        "likesCount",
+        "commentsCount",
+        "sharesCount",
+        "viewsCount",
+        "savesCount",
+        "visibility",
+        "sponsored",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Comment or reply on a short video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "text": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "username", "text", "likesCount", "createdAt", "updatedAt"]
+    },
+    "VideoLike": {
+      "title": "VideoLike",
+      "description": "User like marker on a video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "BookmarkItem": {
+      "title": "BookmarkItem",
+      "description": "Saved/bookmarked video reference for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "videoCaption": { "type": "string" },
+        "creatorUsername": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "videoCaption", "creatorUsername", "videoUrl", "createdAt"]
+    },
+    "WatchHistoryItem": {
+      "title": "WatchHistoryItem",
+      "description": "Recently viewed video and watch-time signal for recommendations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "category": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "watchDurationSec": { "type": "integer" },
+        "videoCaption": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "category", "creatorId", "watchDurationSec", "videoCaption", "createdAt", "updatedAt"]
+    },
+    "VideoDraft": {
+      "title": "VideoDraft",
+      "description": "Unpublished video upload draft.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "caption": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "category": { "type": "string" },
+        "soundName": { "type": "string" },
+        "localVideoUri": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "qualityLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "caption", "hashtags", "category", "soundName", "localVideoUri", "durationSec", "qualityLabel", "createdAt", "updatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Creator follow relationship edge.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "creatorUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "creatorId", "creatorUsername", "createdAt"]
+    },
+    "WalletSummary": {
+      "title": "WalletSummary",
+      "description": "Viewer reward points wallet summary with daily anti-fraud caps.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "pointsBalance": { "type": "integer" },
+        "totalEarnedPoints": { "type": "integer" },
+        "totalRedeemedPoints": { "type": "integer" },
+        "checkInStreak": { "type": "integer" },
+        "lastCheckInDate": { "type": "string" },
+        "videosWatchedToday": { "type": "integer" },
+        "likesGivenToday": { "type": "integer" },
+        "sharesToday": { "type": "integer" },
+        "dailyActionDate": { "type": "string" },
+        "referralCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "pointsBalance",
+        "totalEarnedPoints",
+        "totalRedeemedPoints",
+        "checkInStreak",
+        "lastCheckInDate",
+        "videosWatchedToday",
+        "likesGivenToday",
+        "sharesToday",
+        "dailyActionDate",
+        "referralCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable reward or redemption ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["check_in", "daily_task", "watch_reward", "referral", "rewarded_ad", "recharge_debit", "recharge_refund"] },
+        "pointsDelta": { "type": "integer" },
+        "title": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "pointsDelta", "title", "createdAt"]
+    },
+    "RechargeRequest": {
+      "title": "RechargeRequest",
+      "description": "Mobile recharge redemption request pending provider verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "operator": { "type": "string", "enum": ["Jio", "Airtel", "Vi", "BSNL"] },
+        "amountInr": { "type": "integer" },
+        "pointsDeducted": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending_verification", "success", "failed_refunded"] },
+        "providerTxnId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mobileNumber", "operator", "amountInr", "pointsDeducted", "status", "providerTxnId", "createdAt", "updatedAt"]
+    },
+    "MonetizationApplication": {
+      "title": "MonetizationApplication",
+      "description": "Creator monetization eligibility & ₹500 verification fee application.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "followersAtSubmission": { "type": "integer" },
+        "applicationFeeInr": { "type": "integer" },
+        "feeDisclosedAccepted": { "type": "boolean" },
+        "paymentReference": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending_review", "approved", "rejected"] },
+        "platformSharePercent": { "type": "integer" },
+        "creatorSharePercent": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "channelName",
+        "followersAtSubmission",
+        "applicationFeeInr",
+        "feeDisclosedAccepted",
+        "paymentReference",
+        "status",
+        "platformSharePercent",
+        "creatorSharePercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "LOOP INDIA Premium Subscription record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planId": { "type": "string", "enum": ["monthly_49", "quarterly_129", "yearly_399"] },
+        "planName": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending_verification", "active", "cancelled"] },
+        "autoRenew": { "type": "boolean" },
+        "paymentRef": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "planName", "amountInr", "status", "autoRenew", "paymentRef", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Immutable payment audit trail for subscriptions and fees.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "purpose": { "type": "string", "enum": ["subscription", "monetization_fee", "promotion"] },
+        "amountInr": { "type": "integer" },
+        "gateway": { "type": "string" },
+        "gatewayOrderId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending_verification", "verified", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "purpose", "amountInr", "gateway", "gatewayOrderId", "status", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification feed item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["follower", "like", "comment", "reward", "recharge", "subscription", "monetization"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "body", "read", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Blocked user entry for safety and privacy.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "blockedUserId": { "type": "string" },
+        "blockedUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "blockedUserId", "blockedUsername", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Moderation report for videos, users, comments, or ads.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["video", "user", "comment", "ad"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "AudioTrack": {
+      "title": "AudioTrack",
+      "description": "Cleared licensed or original audio track for short-video creation.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artistName": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "category": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "audioUrl": { "type": "string" },
+        "usageCount": { "type": "integer" },
+        "licensed": { "type": "boolean" },
+        "originalSound": { "type": "boolean" },
+        "copyrightStatus": { "type": "string", "enum": ["cleared", "disputed", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistName", "creatorId", "category", "durationSec", "audioUrl", "usageCount", "licensed", "originalSound", "copyrightStatus", "createdAt"]
+    },
+    "SavedAudio": {
+      "title": "SavedAudio",
+      "description": "User bookmarked audio track.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "audioId": { "type": "string" },
+        "title": { "type": "string" },
+        "artistName": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "audioId", "title", "artistName", "audioUrl", "durationSec", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Participant-only 1-to-1 direct messaging thread.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "request", "blocked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "lastMessage", "lastSenderId", "status", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Private 1-to-1 chat message.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "text": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderUsername", "text", "mediaType", "createdAt"]
+    },
+    "LiveSession": {
+      "title": "LiveSession",
+      "description": "Live room metadata, moderation status, and provider status.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostUsername": { "type": "string" },
+        "hostDisplayName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["scheduled", "live", "ended"] },
+        "viewerCount": { "type": "integer" },
+        "reactionCount": { "type": "integer" },
+        "matureContentWarning": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostUsername", "hostDisplayName", "title", "category", "status", "viewerCount", "reactionCount", "matureContentWarning", "createdAt", "updatedAt"]
+    },
+    "LiveMessage": {
+      "title": "LiveMessage",
+      "description": "Live stream chat message or reaction.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "text": { "type": "string" },
+        "reactionEmoji": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "senderId", "senderUsername", "text", "createdAt"]
+    },
+    "CreatorVerificationApp": {
+      "title": "CreatorVerificationApp",
+      "description": "Creator blue-tick verification application reviewed by backend admins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "legalName": { "type": "string" },
+        "handle": { "type": "string" },
+        "category": { "type": "string" },
+        "idDocumentRef": { "type": "string" },
+        "portfolioLink": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending_review", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "legalName", "handle", "category", "idDocumentRef", "portfolioLink", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User help center complaint or support ticket.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "category", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Help Center FAQ entry managed by admins.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "language": { "type": "string" },
+        "orderIndex": { "type": "integer" }
+      },
+      "required": ["category", "question", "answer"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Platform-wide configuration edited by admins.",
+      "type": "object",
+      "properties": {
+        "minMonetizationFollowers": { "type": "integer" },
+        "monetizationFeeInr": { "type": "integer" },
+        "platformSharePercent": { "type": "integer" },
+        "creatorSharePercent": { "type": "integer" },
+        "dailyCheckInPoints": { "type": "integer" },
+        "referralBonusPoints": { "type": "integer" },
+        "maxDailyWatchRewards": { "type": "integer" },
+        "announcementBanner": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public/owner user & creator profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII and notification settings."
+    },
+    "/users/{userId}/savedAudio/{audioId}": {
+      "schema": { "$ref": "#/entities/SavedAudio" },
+      "description": "Saved audio tracks per user."
+    },
+    "/users/{userId}/creatorVerifications/{appId}": {
+      "schema": { "$ref": "#/entities/CreatorVerificationApp" },
+      "description": "Creator verification applications."
+    },
+    "/audioLibrary/{audioId}": {
+      "schema": { "$ref": "#/entities/AudioTrack" },
+      "description": "Cleared audio and original sound library."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Participant-only 1-to-1 chat threads."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Private 1-to-1 chat messages."
+    },
+    "/liveSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/LiveSession" },
+      "description": "Live broadcast sessions."
+    },
+    "/liveSessions/{sessionId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/LiveMessage" },
+      "description": "Live room chat messages and emoji reactions."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Help center support tickets."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Help center FAQs."
+    },
+    "/platformSettings/{docId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global platform configuration."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/ShortVideo" },
+      "description": "Short-video feed catalog."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Comments and replies per video."
+    },
+    "/videos/{videoId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/VideoLike" },
+      "description": "Per-user like marker on a video."
+    },
+    "/users/{userId}/bookmarks/{videoId}": {
+      "schema": { "$ref": "#/entities/BookmarkItem" },
+      "description": "User saved/bookmarked videos."
+    },
+    "/users/{userId}/watchHistory/{videoId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryItem" },
+      "description": "User watch history and recommendation signals."
+    },
+    "/users/{userId}/drafts/{draftId}": {
+      "schema": { "$ref": "#/entities/VideoDraft" },
+      "description": "User unpublished video upload drafts."
+    },
+    "/users/{userId}/following/{creatorId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Creators followed by this user."
+    },
+    "/users/{creatorId}/followers/{followerId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Followers of this creator."
+    },
+    "/users/{userId}/wallet/{docId}": {
+      "schema": { "$ref": "#/entities/WalletSummary" },
+      "description": "User reward points wallet summary."
+    },
+    "/users/{userId}/walletTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Reward and redemption ledger entries."
+    },
+    "/users/{userId}/rechargeRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/RechargeRequest" },
+      "description": "Mobile recharge redemption requests."
+    },
+    "/users/{userId}/monetizationApplications/{appId}": {
+      "schema": { "$ref": "#/entities/MonetizationApplication" },
+      "description": "Creator monetization applications."
+    },
+    "/users/{userId}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "User premium subscriptions."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment transaction history."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notification feed."
+    },
+    "/users/{userId}/blockedUsers/{targetUserId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Blocked users list."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Moderation reports submitted by users."
+    }
+  }
+}

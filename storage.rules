@@ -1,0 +1,61 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Creator uploaded short videos (MP4/WebM, max 100 MB)
+    match /videos/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      request.resource.size <= 100 * 1024 * 1024 &&
+                      request.resource.contentType.matches('video/.*');
+      allow delete: if isOwner(userId);
+    }
+
+    // Video thumbnails and profile avatars (Images, max 5 MB)
+    match /thumbnails/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      request.resource.size <= 5 * 1024 * 1024 &&
+                      request.resource.contentType.matches('image/.*');
+      allow delete: if isOwner(userId);
+    }
+
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      request.resource.size <= 5 * 1024 * 1024 &&
+                      request.resource.contentType.matches('image/.*');
+      allow delete: if isOwner(userId);
+    }
+
+    // Original creator audio tracks (Audio, max 15 MB)
+    match /audio/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      request.resource.size <= 15 * 1024 * 1024 &&
+                      request.resource.contentType.matches('audio/.*');
+      allow delete: if isOwner(userId);
+    }
+
+    // Private chat attachments (owner write, signed-in participant read via download token)
+    match /chatMedia/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      request.resource.size <= 25 * 1024 * 1024 &&
+                      (request.resource.contentType.matches('image/.*') ||
+                       request.resource.contentType.matches('video/.*'));
+      allow delete: if isOwner(userId);
+    }
+  }
+}

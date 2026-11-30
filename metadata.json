@@ -1,0 +1,6 @@
+{
+  "name": "LOOP INDIA",
+  "description": "Create. Watch. Earn. India Ka Apna Video World — short-video social platform with Creator Dashboard, Rewards Center, Subscriptions, and Discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

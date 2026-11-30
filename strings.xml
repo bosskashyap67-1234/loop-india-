@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">LOOP INDIA</string>
+    <string name="tagline_primary">बनाएँ। देखें। कमाएँ।</string>
+    <string name="tagline_secondary">इंडिया का अपना वीडियो वर्ल्ड। \uD83C\uDDEE\uD83C\uDDF3</string>
+    <string name="sign_in_google">Google से जारी रखें</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_explore">खोजें</string>
+    <string name="nav_upload">अपलोड</string>
+    <string name="nav_rewards">इनाम</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+    <string name="cd_loop_logo">LOOP INDIA लोगो</string>
+    <string name="cd_hero_banner">LOOP INDIA क्रिएटर बैनर</string>
+    <string name="cd_rewards_banner">LOOP INDIA रिवॉर्ड बैनर</string>
+    <string name="cd_creator_studio">LOOP INDIA क्रिएटर स्टूडियो</string>
+    <string name="cd_like_video">वीडियो लाइक करें</string>
+    <string name="cd_comment_video">टिप्पणियाँ</string>
+    <string name="cd_share_video">वीडियो साझा करें</string>
+    <string name="cd_save_video">वीडियो सहेजें</string>
+    <string name="cd_report_video">वीडियो की रिपोर्ट करें</string>
+    <string name="cd_mute_audio">ऑडियो बदलें</string>
+    <string name="cd_quality_select">वीडियो गुणवत्ता</string>
+    <string name="cd_notifications">सूचनाएँ</string>
+    <string name="cd_settings">सेटिंग्स</string>
+    <string name="cd_back">वापस जाएँ</string>
+</resources>

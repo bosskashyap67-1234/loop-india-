@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOP INDIA — Admin Operations Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">LI</div>
+      <div>
+        <h1>LOOP INDIA Admin Console</h1>
+        <p class="subtitle">Create. Watch. Earn. • India Ka Apna Video World</p>
+      </div>
+    </div>
+    <div class="auth-actions">
+      <span id="adminUserBadge" class="badge hidden"></span>
+      <button id="signInBtn" class="btn btn-primary">Sign In with Admin Google Account</button>
+      <button id="signOutBtn" class="btn btn-secondary hidden">Sign Out</button>
+    </div>
+  </header>
+
+  <main id="authGate" class="card gate-card">
+    <h2>Restricted Admin Portal</h2>
+    <p>
+      Access is enforced by Firebase Authentication custom claims (<code>admin === true</code>) and Firestore Security Rules.
+      Client mobile users never receive admin permissions. Private 1-to-1 chat threads remain strictly end-participant only and are hidden from this console.
+    </p>
+    <p id="authError" class="error-text hidden"></p>
+  </main>
+
+  <div id="adminShell" class="shell hidden">
+    <aside class="sidebar">
+      <nav id="navTabs" class="nav-list">
+        <button data-tab="overview" class="nav-item active">Dashboard</button>
+        <button data-tab="users" class="nav-item">Users &amp; Creators</button>
+        <button data-tab="verifications" class="nav-item">Verification Apps</button>
+        <button data-tab="monetization" class="nav-item">Monetization (₹500)</button>
+        <button data-tab="content" class="nav-item">Videos &amp; Audio</button>
+        <button data-tab="reports" class="nav-item">Moderation Reports</button>
+        <button data-tab="recharges" class="nav-item">Mobile Recharges</button>
+        <button data-tab="tickets" class="nav-item">Support Tickets</button>
+        <button data-tab="faqs" class="nav-item">Help Center FAQs</button>
+        <button data-tab="settings" class="nav-item">Platform Settings</button>
+        <button data-tab="logs" class="nav-item">Audit Logs</button>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <div id="statusToast" class="toast hidden"></div>
+
+      <section id="tab-overview" class="tab-panel active">
+        <h2>Platform Overview &amp; Revenue Streams</h2>
+        <div id="statsGrid" class="stats-grid"></div>
+        <div class="card">
+          <h3>7 Platform Revenue Streams</h3>
+          <ul class="plain-list">
+            <li>1. Google AdMob In-Feed Native &amp; Opt-In Rewarded Video Ads</li>
+            <li>2. Loop Gold Subscriptions (₹49 Monthly / ₹129 Quarterly / ₹399 Yearly)</li>
+            <li>3. Creator Monetization Verification Fee (₹500 per review)</li>
+            <li>4. Sponsored &amp; Promoted Creator Video Slots</li>
+            <li>5. Licensed Mobile Recharge Aggregator Margin</li>
+            <li>6. Creator Ad Revenue Share Margin (Default 55% Platform / 45% Creator)</li>
+            <li>7. Branded Channel &amp; Campaign Placements</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="tab-users" class="tab-panel">
+        <h2>Users &amp; Creators</h2>
+        <div id="usersTable" class="table-wrap"></div>
+      </section>
+
+      <section id="tab-verifications" class="tab-panel">
+        <h2>Creator Verification Applications</h2>
+        <div id="verificationsList" class="stack"></div>
+      </section>
+
+      <section id="tab-monetization" class="tab-panel">
+        <h2>Monetization Applications (10K Followers + ₹500 Fee)</h2>
+        <div id="monetizationList" class="stack"></div>
+      </section>
+
+      <section id="tab-content" class="tab-panel">
+        <h2>Videos &amp; Audio Library Moderation</h2>
+        <div id="videosList" class="stack"></div>
+        <h3>Audio Tracks</h3>
+        <div id="audioList" class="stack"></div>
+      </section>
+
+      <section id="tab-reports" class="tab-panel">
+        <h2>Moderation Reports</h2>
+        <div id="reportsList" class="stack"></div>
+      </section>
+
+      <section id="tab-recharges" class="tab-panel">
+        <h2>Mobile Recharge Ledger</h2>
+        <div id="rechargesList" class="stack"></div>
+      </section>
+
+      <section id="tab-tickets" class="tab-panel">
+        <h2>Help Center Support Tickets</h2>
+        <div id="ticketsList" class="stack"></div>
+      </section>
+
+      <section id="tab-faqs" class="tab-panel">
+        <h2>Manage FAQs</h2>
+        <form id="faqForm" class="card form-grid">
+          <input id="faqCategory" type="text" placeholder="Category (e.g., Rewards)" required />
+          <input id="faqQuestion" type="text" placeholder="Question" required />
+          <textarea id="faqAnswer" rows="3" placeholder="Answer" required></textarea>
+          <button type="submit" class="btn btn-primary">Publish FAQ</button>
+        </form>
+        <div id="faqsList" class="stack"></div>
+      </section>
+
+      <section id="tab-settings" class="tab-panel">
+        <h2>Platform Rules &amp; Reward Limits</h2>
+        <form id="settingsForm" class="card form-grid">
+          <label>Min Monetization Followers <input id="setMinFollowers" type="number" min="1000" required /></label>
+          <label>Monetization Fee (INR) <input id="setMonFee" type="number" min="100" required /></label>
+          <label>Platform Revenue Share (%) <input id="setPlatformShare" type="number" min="51" max="80" required /></label>
+          <label>Daily Check-In Points <input id="setCheckInPts" type="number" min="5" max="100" required /></label>
+          <label>Referral Bonus Points <input id="setRefPts" type="number" min="10" max="200" required /></label>
+          <label>Max Daily Watch Rewards <input id="setMaxWatch" type="number" min="1" max="100" required /></label>
+          <label>Announcement Banner <input id="setBanner" type="text" maxlength="160" /></label>
+          <button type="submit" class="btn btn-primary">Save Platform Settings</button>
+        </form>
+      </section>
+
+      <section id="tab-logs" class="tab-panel">
+        <h2>Admin Activity Audit Logs</h2>
+        <div id="logsList" class="stack"></div>
+      </section>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
